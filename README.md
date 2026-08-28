@@ -22,6 +22,8 @@ Status:
 
 ✅ agent development is also completed
 
+api integration remaining 
+
 
 
 ---
