@@ -2,7 +2,7 @@
 
 ## Autonomous AI Agent System
 
-Project Alpha Node is a modular, scalable and production-oriented autonomous AI system designed to discover trending topics, perform research, generate high-quality content, and automate content production through multiple specialized AI agents coordinated by a central orchestrator.
+Project Alpha Node is a modular, scalable and production-oriented autonomous AI system designed to discover trending topics, perform research, generate high-quality content, and automate content production through multiple specialized AI agents coordinated by a central orchestrator. they also learns with their  past analytics 
 
 ---
 
