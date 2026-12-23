@@ -1,0 +1,39 @@
+name: Agent One
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Telegram Worker se aane wala JSON
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: agent-one
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Run AN-01
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python run_agent_one.py
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for d in approved research; do [ -d "$d" ] && git add "$d"; done
+          git diff --cached --quiet || git commit -m "Agent One: research saved"
+          git pull --rebase
+          git push
